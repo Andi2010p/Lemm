@@ -35,13 +35,13 @@
 <body>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated: 12 July 2026</p>
+<p class="updated">Last updated: 24 December 2026</p>
 
 <p>This policy explains, in plain language, exactly what Lemma collects, why, who it goes to, how
 long we keep it, and how you get rid of it. If anything here is unclear, email us and we will explain
 it properly.</p>
 
-<p>Lemma is an Android app that helps people learn geometry. It is operated by
+<p>Lemma is an app for Android, iPhone and iPad that helps people learn geometry. It is operated by
 <strong>Andranik Khurshudyan</strong> ("Lemma", "we", "us"), the data controller.
 Contact: <a href="mailto:lemmaofficial13@gmail.com">lemmaofficial13@gmail.com</a>.</p>
 
@@ -79,7 +79,7 @@ teachers, and anyone else who wants to learn geometry. It is <strong>not directe
 <h2 id="collect">2. What we collect, and why</h2>
 
 <p>We collect the least we can get away with. There are <strong>no ads, no ad networks, no
-advertising ID, and no third-party analytics or tracking SDKs</strong> in Lemma. We do not sell your
+advertising ID, and no analytics or tracking SDKs</strong> in Lemma. The Android app sends crash reports to Google Firebase Crashlytics, only to fix crashes. We do not sell your
 data, and we never will.</p>
 
 <h3>What an account stores</h3>
@@ -112,7 +112,7 @@ data, and we never will.</p>
   <tr>
     <td>Profile picture</td>
     <td>Shown on your profile</td>
-    <td>Only if you set one. Stored on your device.</td>
+    <td>Only if you set one. Stored on our server (Google Firebase) and visible to other signed-in users.</td>
   </tr>
 
   <tr>
@@ -148,14 +148,14 @@ data, and we never will.</p>
   </tr>
   <tr>
     <td>Reports you file (about AI answers or about other users)</td>
-    <td>To detect and act on abusive or harmful content. Required by Google Play policy.</td>
+    <td>To detect and act on abusive or harmful content. Required by Google Play and the App Store.</td>
     <td>Only when you press Report. Includes the reported message text.</td>
   </tr>
 
   <tr>
     <td>Subscription status, credit balance, purchase token</td>
     <td>To give you what you paid for, and to stop one purchase being redeemed twice</td>
-    <td>When you buy something. <strong>We never see your card</strong> — Google Play handles payment.</td>
+    <td>When you buy something. <strong>We never see your card</strong> — Google Play handles payment. Nothing is sold in the iPhone app.</td>
   </tr>
   <tr>
     <td>AI usage counts (tokens, approximate cost)</td>
@@ -164,9 +164,9 @@ data, and we never will.</p>
   </tr>
 
   <tr>
-    <td>Crash logs</td>
+    <td>Crash reports (Android)</td>
     <td>To fix crashes</td>
-    <td>Stored <strong>on your device only</strong>, and only the most recent few.</td>
+    <td>When the app crashes: what failed, the phone model, the Android and app version, sent to Google Firebase Crashlytics. The iPhone app does not send them.</td>
   </tr>
 </table>
 
@@ -250,8 +250,7 @@ that could not investigate bullying would not be a safer app — it would be a m
       it and who reported it.</li>
   <li>You can <strong>block</strong> any user. A block is enforced by our servers, not just hidden in
       the app: a blocked person cannot message you or send you a friend request.</li>
-  <li><strong>Messages cannot be edited or deleted once sent</strong> — this is deliberate, so that
-      abuse cannot be erased before it is reported.</li>
+  <li><strong>You can edit or delete a message you sent.</strong> If it was reported before that, the copy sent with the report stays with the report.</li>
 </ul>
 
 <p>Your <strong>AI tutor chats</strong> are different: they are private to your account and no other
@@ -279,10 +278,13 @@ user can read them.</p>
   <tr><td>Abuse reports</td><td>Kept while we investigate, and for a reasonable period afterwards so we can spot repeat behaviour</td></tr>
   <tr><td>Purchase records</td><td>As long as required for tax, accounting and refund obligations</td></tr>
   <tr><td>Verification codes</td><td>10 minutes, then destroyed. Stored only as a hash, never in plain text.</td></tr>
-  <tr><td>Crash logs</td><td>On your device only; the oldest are overwritten automatically</td></tr>
+  <tr><td>Crash reports (Android)</td><td>90 days, then deleted by Firebase Crashlytics</td></tr>
 </table>
 
 <h2 id="delete">8. Deleting your data</h2>
+
+<p><strong>On iPhone and iPad, Lemma asks for your permission before it sends anything to the AI.</strong> You can take it back at any time in
+<code>Settings → Allow AI</code>; lessons, drawing and your saved work keep working without it.</p>
 
 <p>You are always in control:</p>
 <ul>
@@ -327,7 +329,7 @@ any such request, free of charge, within 30 days.</p>
       rules are covered by an automated test suite that we run before every change.</li>
   <li>Verification codes are stored only as hashes, expire in 10 minutes, and are rate-limited.</li>
   <li>Any AI provider key you enter yourself is kept <strong>on your device</strong>.</li>
-  <li>We use <strong>Google Play Integrity (App Check)</strong> to reject requests that do not come
+  <li>We use <strong>Google Play Integrity and Apple App Attest (App Check)</strong> to reject requests that do not come
       from a genuine, unmodified copy of Lemma.</li>
 </ul>
 
