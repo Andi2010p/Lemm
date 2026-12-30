@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a friend on Lemma</title>
+<meta name="description" content="Open a friend's profile in Lemma, the geometry tutor that draws the figure.">
+<!-- One person's link is not something to find in a search. -->
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Add me on Lemma">
+<meta property="og:description" content="The geometry tutor that draws the figure and explains every step.">
+<meta property="og:image" content="https://andi2010p.github.io/Lemm/og.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+  :root{--ink:#0F172A;--sub:#5A6B85;--bg:#e9f0ff;--card:#fff;--line:#d5e0f5;--blue:#2563EB}
+  @media (prefers-color-scheme:dark){:root{--ink:#F8FAFC;--sub:#A3B3CC;--bg:#0b1430;--card:#16224a;--line:#2a3a6b;--blue:#3b82f6}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--ink);
+       font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+  main{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px 24px}
+  .face{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;
+        font-size:38px;font-weight:700;background:linear-gradient(145deg,#3b82f6,#1E3A8A)}
+  h1{font-size:24px;margin:0;overflow-wrap:anywhere}
+  p{margin:8px 0 22px;color:var(--sub)}
+  a{display:block;padding:14px;border-radius:16px;font-weight:600;text-decoration:none;margin-top:10px}
+  .main{background:var(--blue);color:#fff}
+  .other{border:1px solid var(--line);color:var(--ink)}
+  small{display:block;margin-top:18px;color:var(--sub)}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="face" id="face" aria-hidden="true">λ</div>
+  <h1 id="who">Lemma</h1>
+  <p id="text"></p>
+  <a class="main" id="open" hidden></a>
+  <a class="other" id="play" href="https://play.google.com/store/apps/details?id=io.github.andi2010p.lemma"></a>
+  <small id="note"></small>
+</main>
+<script>
+// The username is after "#", so it is never sent to the website. It is only ever written as text.
+(function () {
+  var T = {
+    en: ['wants to be your friend on Lemma, the geometry tutor that draws the figure.', 'Open in Lemma', 'Get Lemma on Google Play',
+         "If nothing opens, install or update Lemma first, then tap the link again.", 'This friend link is not complete. Ask your friend to share it again.'],
+    ru: ['хочет добавить вас в друзья в Lemma — репетиторе по геометрии, который рисует чертёж.', 'Открыть в Lemma', 'Скачать Lemma в Google Play',
+         'Если ничего не открылось, сначала установите или обновите Lemma, затем нажмите на ссылку ещё раз.', 'Ссылка неполная. Попросите друга поделиться ею ещё раз.'],
+    hy: ['ցանկանում է ընկերանալ ձեզ հետ Lemma-ում՝ երկրաչափության օգնականում, որը գծում է պատկերը։', 'Բացել Lemma-ում', 'Ներբեռնել Lemma-ն Google Play-ից',
+         'Եթե ոչինչ չի բացվում, նախ տեղադրեք կամ թարմացրեք Lemma-ն, հետո կրկին սեղմեք հղումը։', 'Հղումը թերի է։ Խնդրեք ընկերոջը նորից կիսվել դրանով։']
+  };
+  var lang = (navigator.languages || [navigator.language || 'en']).map(function (l) { return String(l).slice(0, 2); })
+    .filter(function (l) { return T[l]; })[0] || 'en';
+  var t = T[lang], get = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  function show() {
+    var name = '';
+    try { name = decodeURIComponent(location.hash.slice(1)).trim().replace(/^[@\s]+/, ''); } catch (e) {}
+    // The same rule as the apps (FriendLink.java, FriendCode.swift).
+    var ok = name.length > 0 && name.length <= 64 && !/[\u0000-\u001f\u007f-\u009f\/\\<>"']/.test(name);
+    get('who').textContent = ok ? '@' + name : 'Lemma';
+    get('face').textContent = ok ? Array.from(name)[0].toUpperCase() : 'λ';
+    get('text').textContent = ok ? t[0] : t[4];
+    get('open').hidden = !ok;
+    get('open').textContent = t[1];
+    get('play').textContent = t[2];
+    // Google Play is no use on an iPhone or iPad (their link comes when Lemma is in the App Store).
+    get('play').hidden = /iPhone|iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0;
+    get('note').textContent = ok ? t[3] : '';
+    if (ok) get('open').href = 'io.github.andi2010p.lemma://add#' + encodeURIComponent(name);
+  }
+  addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
